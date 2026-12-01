@@ -71,11 +71,24 @@ class AppointmentScheduler
             ->where(function ($q) use ($when, $end) {
                 $q->where(function ($inner) use ($when, $end) {
                     $inner->where('scheduled_at', '<', $end)
-                        ->whereRaw('DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE) > ?', [$when]);
+                        ->whereRaw($this->endExpression() . ' > ?', [$when]);
                 });
             })
             ->orderBy('scheduled_at')
             ->first();
+    }
+
+    /**
+     * Expressao SQL do fim do agendamento (scheduled_at + duration_minutes),
+     * compativel com o driver em uso (MySQL em producao, SQLite nos testes).
+     */
+    protected function endExpression(): string
+    {
+        return match ((new Appointment)->getConnection()->getDriverName()) {
+            'sqlite' => "datetime(scheduled_at, '+' || duration_minutes || ' minutes')",
+            'pgsql'  => "(scheduled_at + (duration_minutes || ' minutes')::interval)",
+            default  => 'DATE_ADD(scheduled_at, INTERVAL duration_minutes MINUTE)',
+        };
     }
 
     /**

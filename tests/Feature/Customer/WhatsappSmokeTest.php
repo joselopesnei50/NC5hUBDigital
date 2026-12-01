@@ -36,7 +36,8 @@ class WhatsappSmokeTest extends TestCase
 
         $response = $this->get(route('customer.whatsapp.conexao'));
         $response->assertOk();
-        $response->assertSee('WhatsApp não conectado');
+        $response->assertSee('Conectar WhatsApp via QR Code');
+        $response->assertSee('Conectar pela API Oficial da Meta');
     }
 
     public function test_conexao_renderiza_com_instancia()
@@ -91,7 +92,9 @@ class WhatsappSmokeTest extends TestCase
         $response = $this->get(route('customer.whatsapp.inbox'));
         $response->assertOk();
         $response->assertSee('Fulano');
-        $response->assertSee('Olá, teste!');
+        // A lista de conversas vai como JSON escapado para o Alpine; confere a prévia da última mensagem
+        $response->assertSee('last_text', false);
+        $response->assertSee(', teste!', false);
     }
 
     public function test_chat_isola_por_cliente()

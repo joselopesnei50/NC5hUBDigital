@@ -27,8 +27,8 @@ class DashboardSmokeTest extends TestCase
         $response = $this->get(route('customer.index'));
         $response->assertOk();
         $response->assertSee('Empresa Teste');
-        // Blocos temáticos novos
-        $response->assertSee('Da NC5 pra você');
-        $response->assertSee('Seu negócio na plataforma');
+        // Abas do painel: comunicações da NC5 e comando do negócio do cliente
+        $response->assertSee('Central NC5 (Comunicações)');
+        $response->assertSee('Comando do Seu Negócio');
     }
 }

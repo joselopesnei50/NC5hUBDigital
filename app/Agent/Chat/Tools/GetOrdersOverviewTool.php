@@ -88,7 +88,7 @@ class GetOrdersOverviewTool implements ToolInterface
                 'p.data_pedido',
                 'p.data_entrega',
                 'p.created_at',
-                'cf.nome as cliente_nome',
+                'cf.nome_empresa as cliente_nome',
                 'cf.telefone as cliente_telefone',
             ])
             ->get();
