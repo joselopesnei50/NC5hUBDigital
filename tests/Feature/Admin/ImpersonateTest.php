@@ -75,7 +75,9 @@ class ImpersonateTest extends TestCase
         ];
 
         foreach ($cases as $target => $expectedRoute) {
-            $this->refreshApplication();
+            // Reinicia sessão e guard sem recriar a aplicação (que apagaria o banco em memória)
+            $this->flushSession();
+            $this->app['auth']->forgetGuards();
             $admin2 = User::factory()->create(['role' => 'admin']);
             $this->actingAs($admin2);
             $response = $this->get(route('admin.impersonate.enter', ['target' => $target]));

@@ -55,8 +55,8 @@ class BusinessToolsIntegrationTest extends TestCase
         $this->seedCliente(1, 'Tenant 1');
         $this->seedCliente(2, 'Tenant 2');
 
-        $cf1 = ClienteFinal::create(['cliente_id' => 1, 'nome' => 'Maria Silva', 'telefone' => '11999999999']);
-        $cf2 = ClienteFinal::create(['cliente_id' => 2, 'nome' => 'Joao Souza', 'telefone' => '11888888888']);
+        $cf1 = ClienteFinal::create(['cliente_id' => 1, 'nome_empresa' => 'Maria Silva', 'telefone' => '11999999999']);
+        $cf2 = ClienteFinal::create(['cliente_id' => 2, 'nome_empresa' => 'Joao Souza', 'telefone' => '11888888888']);
 
         $p1 = PedidoCliente::create([
             'cliente_id' => 1,

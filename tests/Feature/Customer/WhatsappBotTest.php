@@ -39,7 +39,8 @@ class WhatsappBotTest extends TestCase
 
         $response = $this->get(route('customer.whatsapp.bot.index'));
         $response->assertOk();
-        $response->assertSee('Qual é o seu negócio?');
+        $response->assertSee('Central de Treinamento do Agente IA');
+        $response->assertSee('Segmento &amp; Comportamento Base', false);
         $response->assertSee('Lanchonete');
         $response->assertSee('Corretor de Imoveis');
         $response->assertSee('Oficina Mecanica');
