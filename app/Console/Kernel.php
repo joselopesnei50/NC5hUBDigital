@@ -35,6 +35,15 @@ class Kernel extends ConsoleKernel
                  ->everyMinute()
                  ->withoutOverlapping()
                  ->onOneServer();
+
+        // Radar de Licitações: coleta no PNCP + cruzamento com o perfil de
+        // cada cliente, 3x ao dia (horário de Brasília).
+        $schedule->command('licitacoes:sync')
+                 ->cron('10 7,12,17 * * *')
+                 ->timezone('America/Sao_Paulo')
+                 ->withoutOverlapping(120)
+                 ->onOneServer()
+                 ->runInBackground();
     }
 
     /**
