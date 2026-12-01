@@ -113,4 +113,9 @@ class Cliente extends Model
     {
         return $this->hasMany(LicitacaoMatch::class);
     }
+
+    public function termosImagem()
+    {
+        return $this->hasMany(TermoImagem::class);
+    }
 }
