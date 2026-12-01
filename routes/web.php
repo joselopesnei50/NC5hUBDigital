@@ -169,6 +169,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Briefings no painel Admin (criar e visualizar resposta)
     Route::post('clientes/{cliente}/briefings', [\App\Http\Controllers\Admin\BriefingController::class, 'store'])->name('clientes.briefings.store');
     
+    // Módulos opcionais dos clientes (solicitação -> aprovação do Super Admin)
+    Route::get('modulos', [\App\Http\Controllers\Admin\ModuloController::class, 'index'])->name('modulos.index');
+    Route::post('modulos/{modulo}/aprovar', [\App\Http\Controllers\Admin\ModuloController::class, 'aprovar'])->name('modulos.aprovar');
+    Route::post('modulos/{modulo}/recusar', [\App\Http\Controllers\Admin\ModuloController::class, 'recusar'])->name('modulos.recusar');
+    Route::post('modulos/{modulo}/suspender', [\App\Http\Controllers\Admin\ModuloController::class, 'suspender'])->name('modulos.suspender');
+
     Route::resource('contratos', \App\Http\Controllers\Admin\ContratoController::class);
     Route::get('contratos/{id}/pdf', [\App\Http\Controllers\Admin\ContratoController::class, 'downloadPdf'])->name('contratos.pdf');
 
@@ -260,6 +266,15 @@ Route::middleware(['auth', 'role:cliente'])->prefix('area-cliente')->group(funct
     Route::get('/briefings', [CustomerController::class, 'briefings'])->name('customer.briefings');
     Route::post('/briefings/{id}/responder', [CustomerController::class, 'answerBriefing'])->name('customer.briefings.answer');
     
+    // Radar de Licitações (módulo com aprovação do Super Admin)
+    Route::prefix('licitacoes')->name('customer.licitacoes.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Customer\LicitacaoController::class, 'index'])->name('index');
+        Route::post('/solicitar', [\App\Http\Controllers\Customer\LicitacaoController::class, 'solicitar'])->middleware('throttle:5,1')->name('solicitar');
+        Route::get('/perfil', [\App\Http\Controllers\Customer\LicitacaoController::class, 'perfil'])->name('perfil');
+        Route::put('/perfil', [\App\Http\Controllers\Customer\LicitacaoController::class, 'salvarPerfil'])->name('perfil.update');
+        Route::patch('/{match}', [\App\Http\Controllers\Customer\LicitacaoController::class, 'atualizarStatus'])->name('status');
+    });
+
     // Suporte (Tickets)
     Route::get('/suporte', [CustomerController::class, 'support'])->name('customer.support');
     Route::post('/suporte', [CustomerController::class, 'storeTicket'])->name('customer.support.store');

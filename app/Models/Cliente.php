@@ -87,4 +87,30 @@ class Cliente extends Model
     {
         return $this->hasMany(LandingPage::class);
     }
+
+    /** Módulos opcionais (com aprovação do Super Admin). */
+    public function modulos()
+    {
+        return $this->hasMany(ClienteModulo::class);
+    }
+
+    public function modulo(string $modulo): ?ClienteModulo
+    {
+        return $this->modulos()->where('modulo', $modulo)->first();
+    }
+
+    public function hasModuloAtivo(string $modulo): bool
+    {
+        return $this->modulos()->where('modulo', $modulo)->ativos()->exists();
+    }
+
+    public function licitacaoPerfil()
+    {
+        return $this->hasOne(LicitacaoPerfil::class);
+    }
+
+    public function licitacaoMatches()
+    {
+        return $this->hasMany(LicitacaoMatch::class);
+    }
 }
